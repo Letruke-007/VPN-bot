@@ -318,17 +318,27 @@ async def send_vpn_config(message: types.Message, tg_id: int | None = None):
         logging.info(f"Генерация профиля WireGuard для пользователя {tg_id}")
         await message.answer("🛠 Генерируем ваш VPN-профиль, подождите несколько секунд...")
         try:
-            code = subprocess.run(
-                ["sudo", "python3", GEN_PEER_SCRIPT, str(tg_id)],
+            cmd = ["python3", GEN_PEER_SCRIPT, str(tg_id)]
+            if os.geteuid() != 0:
+                cmd.insert(0, "sudo")
+
+            result = subprocess.run(
+                cmd,
                 capture_output=True
-            ).returncode
+            )
+            code = result.returncode
         except Exception as e:
             logging.error(f"Ошибка запуска генерации профиля: {e}", exc_info=True)
             await message.answer("Ошибка генерации профиля. Попробуйте позже или напишите админу.")
             return
 
         if code != 0 or not (os.path.exists(base_qr_path) and os.path.exists(base_conf_path)):
+            stderr = ""
+            if result.stderr:
+                stderr = result.stderr.decode("utf-8", errors="ignore").strip()
             logging.error(f"Не удалось сгенерировать профиль для {tg_id}, код возврата: {code}")
+            if stderr:
+                logging.error(f"stderr генератора профиля для {tg_id}: {stderr}")
             await message.answer("Ошибка генерации профиля. Попробуйте позже или напишите админу.")
             return
 

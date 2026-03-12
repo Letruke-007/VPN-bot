@@ -1,0 +1,36 @@
+# --- Core Telegram bot ---
+aiogram==3.10.0
+async-timeout==4.0.3
+
+# --- Scheduler / Background jobs ---
+APScheduler==3.10.4
+
+# --- Env & Config ---
+python-dotenv==1.0.1
+
+# --- Payments (YooKassa) ---
+yookassa==3.3.0
+
+# --- Logging ---
+loguru==0.7.2
+
+# --- Monitoring ---
+prometheus-client==0.21.0
+
+# --- Database (optional ORM) ---
+SQLAlchemy==2.0.35
+
+# --- WireGuard tooling ---
+# На Linux эти пакеты помогут управлять интерфейсами/конфигами:
+pyroute2==0.7.12; platform_system == "Linux"
+wgconfig==1.1.0; platform_system == "Linux"
+
+# --- Systemd integration (Linux only) ---
+sdnotify==0.3.2; platform_system == "Linux"
+
+# --- Utilities ---
+requests==2.32.3
+urllib3==2.2.3
+certifi==2024.8.30
+qrcode[pil]==7.4.2
+Pillow==11.0.0

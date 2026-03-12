@@ -1,0 +1,46 @@
+[Unit]
+Description=VPN Telegram Bot
+After=network-online.target wg-quick@wg0.service
+Wants=network-online.target
+
+# если системный DNS/время тупят — бот не стартует до сети
+StartLimitIntervalSec=5min
+StartLimitBurst=20
+
+[Service]
+Type=notify
+User=root
+WorkingDirectory=/etc/wireguard/peers
+EnvironmentFile=/etc/wireguard/peers/vpn_tg_bot.env
+ExecStartPre=/usr/bin/test -r /etc/wireguard/peers/vpn_tg_bot.env
+ExecStart=/usr/bin/python3 /etc/wireguard/peers/vpn_tg_bot.py
+Restart=always
+RestartSec=3
+# если бот падает сразу много раз — не сдаваться
+StartLimitAction=none
+
+# Ограничения и безопасность (без ломания сети)
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/etc/wireguard/peers
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+LockPersonality=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+RestrictRealtime=yes
+
+# Контроль ресурсов (под 1 ГБ RAM)
+MemoryMax=350M
+CPUQuota=80%
+
+# systemd-watchdog: бот обязан слать heartbeat каждые 15с
+WatchdogSec=30s
+WatchdogTimestamp=0
+
+[Install]
+WantedBy=multi-user.target

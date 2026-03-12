@@ -1,0 +1,12 @@
+[Unit]
+Description=WireGuard Prometheus Exporter
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/wg_exporter/wireguard_metrics.py
+WorkingDirectory=/opt/wg_exporter
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target

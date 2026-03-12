@@ -1,0 +1,13 @@
+[Unit]
+Description=YooKassa Webhook Flask Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/etc/wireguard/peers
+ExecStart=/usr/bin/python3 /etc/wireguard/peers/yookassa_webhook.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

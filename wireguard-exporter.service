@@ -1,0 +1,11 @@
+[Unit]
+Description=WireGuard Exporter
+After=network.target
+
+[Service]
+User=root
+ExecStart=/usr/bin/python3 /etc/wireguard/peers/wireguard_metrics.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

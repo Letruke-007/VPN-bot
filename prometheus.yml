@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'wireguard'
+    static_configs:
+      - targets: ['79.174.86.103:9590']

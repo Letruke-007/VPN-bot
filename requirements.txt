@@ -10,6 +10,7 @@ python-dotenv==1.0.1
 
 # --- Payments (YooKassa) ---
 yookassa==3.3.0
+Flask==3.0.3
 
 # --- Logging ---
 loguru==0.7.2

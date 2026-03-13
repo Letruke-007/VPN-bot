@@ -97,6 +97,16 @@ def generate_keypair() -> tuple[str, str]:
     return private_key, public_key
 
 
+def parse_endpoint_port(raw_value: str | None, default_port: int) -> int:
+    if not raw_value:
+        return default_port
+
+    match = re.search(r"\d+", raw_value)
+    if not match:
+        return default_port
+    return int(match.group(0))
+
+
 def build_client_config(
     client_private_key: str,
     client_ip: ipaddress.IPv4Address,
@@ -163,7 +173,7 @@ def main() -> int:
     reserved_ips.add(server_iface.ip)
 
     endpoint_host = os.getenv("WG_ENDPOINT_HOST") or None
-    endpoint_port = int(os.getenv("WG_ENDPOINT_PORT") or listen_port)
+    endpoint_port = parse_endpoint_port(os.getenv("WG_ENDPOINT_PORT"), listen_port)
 
     if conf_path.exists() and png_path.exists() and key_path.exists() and pub_path.exists() and ip_path.exists():
         client_public_key = pub_path.read_text(encoding="utf-8").strip()

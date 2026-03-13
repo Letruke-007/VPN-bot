@@ -40,6 +40,7 @@ ADMIN_USER_ID = int(os.getenv("ADMIN_USER_ID"))
 # --- новые настройки для Endpoint WireGuard ---
 WG_ENDPOINT_HOST = os.getenv("WG_ENDPOINT_HOST")  # например, домен или IP
 WG_ENDPOINT_PORT = os.getenv("WG_ENDPOINT_PORT")  # строка, например "443"
+WG_DNS = os.getenv("WG_DNS", "77.88.8.8, 77.88.8.1")
 
 HYSTERIA_SERVER_HOST = os.getenv("HYSTERIA_SERVER_HOST", "fastrussianvpn.duckdns.org")
 HYSTERIA_SERVER_PORT = os.getenv("HYSTERIA_SERVER_PORT", "443")
@@ -352,6 +353,22 @@ async def send_vpn_config(message: types.Message, tg_id: int | None = None):
         return
 
     patched_text = conf_text
+
+    if WG_DNS:
+        dns_line = f"DNS = {WG_DNS}"
+        logging.info(f"Патчим DNS для пользователя {tg_id}: {dns_line}")
+
+        if re.search(r"^DNS\s*=.*$", patched_text, flags=re.MULTILINE):
+            patched_text = re.sub(
+                r"^DNS\s*=.*$",
+                dns_line,
+                patched_text,
+                flags=re.MULTILINE
+            )
+        elif "[Interface]" in patched_text:
+            patched_text = patched_text.replace("[Interface]", "[Interface]\n" + dns_line, 1)
+        else:
+            patched_text = "[Interface]\n" + dns_line + "\n\n" + patched_text.lstrip()
 
     # Если заданы WG_ENDPOINT_HOST и WG_ENDPOINT_PORT — переписываем/добавляем Endpoint
     if WG_ENDPOINT_HOST and WG_ENDPOINT_PORT:

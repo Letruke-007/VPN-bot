@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 
 WG_CONFIG_PATH = Path(os.getenv("WG_CONFIG_PATH", "/etc/wireguard/wg0.conf"))
 PEERS_DIR = Path(os.getenv("PEERS_DIR", "/etc/wireguard/peers"))
-DNS_SERVERS = os.getenv("WG_DNS", "1.1.1.1, 1.0.0.1")
+DNS_SERVERS = os.getenv("WG_DNS", "77.88.8.8, 77.88.8.1")
 
 
 def run_checked(cmd: list[str], *, stdin_text: str | None = None) -> str:

@@ -37,6 +37,7 @@ SUPPORT_USER_ID=
 ADMIN_USER_ID=
 WG_ENDPOINT_HOST=
 WG_ENDPOINT_PORT=
+WG_DNS=77.88.8.8,77.88.8.1
 HYSTERIA_SERVER_HOST=
 HYSTERIA_SERVER_PORT=
 HYSTERIA_PASSWORD=
@@ -148,4 +149,5 @@ python3 /etc/wireguard/gen_wg_peer.py 123456789
 
 - `BOT_TOKEN` должен быть действующим, иначе бот падает с `TelegramUnauthorizedError`
 - `WG_ENDPOINT_HOST` и `WG_ENDPOINT_PORT` должны быть заполнены, иначе клиентский конфиг будет без `Endpoint`
+- `WG_DNS` лучше держать заполненным, иначе часть сайтов может не резолвиться через VPN
 - при первом деплое удобнее держать `.env` и `vpn_tg_bot.env` синхронными
